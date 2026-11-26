@@ -1686,7 +1686,7 @@ def a2_fromFrameGetDeltaB(i_func, x_joint_interFunctional, x_ooc_l_joint_interFu
         # if initial_distance > 10:
         #start_tensorboard(args["save_folder"])
         # Step 0: Create phase manager
-        phase_manager = PhaseManager(max_phases=8)  # Set your actual number of phases        
+        phase_manager = PhaseManager(max_phases=1)  # Set your actual number of phases        
         # Step 1: create algorithm and approximate function
         # alg = create_alg(**args)
         # Step 2: create sampler in trainer

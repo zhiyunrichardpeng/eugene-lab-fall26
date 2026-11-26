@@ -130,7 +130,7 @@ class Evaluator:
 
         if phase_manager is None:
             # Default to 2 phases if not specified
-            self.phase_manager = PhaseManager(max_phases=2)
+            self.phase_manager = PhaseManager(max_phases=1)
         else:
             self.phase_manager = phase_manager
 
