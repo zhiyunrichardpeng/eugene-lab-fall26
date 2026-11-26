@@ -122,11 +122,11 @@ All of these are 2,000-step capped runs on the lab machine (with cProfile on), n
 | After vectorizing `env.step` | 73.3 | 52.3 |
 
 - Neutral to N gives the same numbers digit for digit after the changes (`3.4371030301023935` at step 1000), so the speedups did not change the result.
-- Estimated full Neutral to N phase: about 32 minutes instead of 85. **Not measured yet.**
+- Estimated full Neutral to N phase: about 32 minutes instead of 85. Measured later in a full run: **33.6 minutes** (see the sixth run).
 - AU6 target (lips + `ooc_l` + `ooc_r`): phase 1 hit success at step 890. Lips 17.55 to 1.59, `ooc_l` 21.64 to 1.95, `ooc_r` 32.69 to 3.27. This is the first time `ooc_l` or `ooc_r` actually moved on this branch.
 - My first AU6 attempt was really another N run, because I edited `overwrite_dataV22_script.py` but the copy never happened. Check the banner: `initial_distance` should be 17.547 for AU6, not 38.166.
 ## What to do next?
-- Run one full Neutral to N phase without the cap to confirm the ~32 minutes and that it still ends at the same distances as before.
+- ~~Run one full Neutral to N phase without the cap to confirm the ~32 minutes and that it still ends at the same distances as before.~~ Done, see the sixth run.
 - Test `frontalis` with AU1 or AU2 (AU6 does not move it). Those have zero lip and jaw motion, which has never been run.
 - Look at the AU6 result in Maya. Success only means the sampled vertices got within 10% of the target.
 - For AU tests set `PhaseManager(max_phases=1)` in `a2_fromFrameGetDeltaB.py`, otherwise it goes on to the phoneme chain (phase 2 = "N to AA"). `only_run_phase1_flag` is never read.
@@ -135,7 +135,38 @@ All of these are 2,000-step capped runs on the lab machine (with cProfile on), n
   - What per-step limit should `ooc_l`, `ooc_r` and `frontalis` use? Right now they use the lip limit as a placeholder.
   - Is this branch meant to reproduce the old results faster, or to do what main does? It is still 179 files away from main.
   - There is no phoneme O file, so what is the "O to T to IY" chain supposed to be?
-- Not done yet: skipping the lip mesh read while the lips are frozen. It is the biggest cost left per step.
+- ~~Not done yet: skipping the lip mesh read while the lips are frozen. It is the biggest cost left per step.~~ Done in `8fcbcb9`, see the sixth run.
+# Update Deprecated Sixth Run (11/19/26 full run, 11/26/26 lip read skip)
+Again done together with Claude (through Claude Code). I ran everything in Maya on the lab machine.
+## The issue
+The fifth run's numbers were all 2,000-step capped runs, so the full phase time was only an estimate. After the full run, almost all of the time was the ~35,800 steps spent waiting for the jaw, and in those steps `env.step` still read the whole lip mesh from Maya every step even though the lip joints were not moving.
+## What changed
+- `8fcbcb9` env: the lip mesh is only read back from Maya on steps where the lip joints moved. Otherwise the coordinates from the last real read are reused (same idea as the cache from main's `c57f2b3`, which had been reverted on this branch by `7abe592`). `ooc_l`, `ooc_r` and `frontalis` use the same check. The jaw is still read every step.
+- New setting in the args dict of `a2_fromFrameGetDeltaB.py`: `read_lips_every_step` (False). Setting it to True gives the old behavior.
+- `0c494f2` added `workflow-diagram.svg` / `workflow-diagram.drawio`, a diagram of one run on this branch.
+## What happened
+Full Neutral to N phase (11/19, no cap, before the lip read skip):
+- 33.6 minutes, 36,782 steps. Same step count as before, because the jaw speed limit sets it.
+- 73.2 ms/step while the lips move (steps 1 to 1,000), about 51 ms/step while waiting on the jaw.
+- Final lip distance `3.4371030301023935`, the same digit for digit as before. Final jaw distance 1.2785457986 vs 1.2785456836 before, a difference of about 1e-7.
+
+2,000-step capped run with the lip read skip (11/26, Neutral to N, banner `initial_distance: 38.1657...`):
+
+| | ms/step while lips move | ms/step while waiting on jaw | `env_step` while waiting |
+|---|---|---|---|
+| Before today (11/12 full run, average) | 140 | 140 | |
+| 11/19 full run | 73.2 | about 51 | about 47 |
+| With the lip read skip | 68.3 | **15.6** | 11.6 |
+
+- Lip distance at step 1000 is still `3.4371030301023935`, so the skip did not change the result.
+- Waiting on the jaw is now 3.3 times faster. What is left per waiting step: `env_step` 11.6 ms (moving the jaw and reading the jaw mesh), `grad_jaw` 2.1 ms, `grad_oor` 1.8 ms (the lip gradient is still computed after the lips converge).
+- Step 2001 took 389.7 ms. It is one step at the end of the capped phase, so it does not matter for the total.
+- Estimated full phase: 1,000 x 68.3 ms + 35,782 x 15.6 ms = about **10.4 minutes**, compared with 33.6 on 11/19 and about 85 on 11/12. **Not measured yet.**
+## What to do next?
+- Run one full Neutral to N phase without the cap to confirm the ~10 minutes and that it still ends at lip distance `3.4371030301023935`.
+- The time per step is no longer the main cost. The step count is: about 35,800 of the 36,782 steps are spent waiting for the jaw. Ask Richard whether the jaw schedule should be re-fit. The paper tunes the lip and jaw speed caps so both converge at the same time, but the lips now finish at step 950.
+- Small leftover: skip the lip gradient (`grad_oor`, 1.8 ms) once the lips have converged.
+- Still open from the fifth run: `frontalis` test with AU1 or AU2, look at the AU6 result in Maya, and the other questions for Richard.
 # Useful Windows commands
 Check process run time:
 ```powershell
