@@ -73,7 +73,8 @@ if 1 == run_c96_finalized_datav21generating:
 
 print("debug plot l69")
 
-import dataV22_AU7 as dataV22
+# import dataV22_phoneme_XW as dataV22
+import dataV22_phoneme_M as dataV22
 
 import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D

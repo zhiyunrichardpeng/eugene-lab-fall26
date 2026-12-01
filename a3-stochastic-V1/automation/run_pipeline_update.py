@@ -28,8 +28,11 @@ if manual_task == True:
         # 'dataV22_AU0_neutral to dataV22_phoneme_N',    
         # 'dataV22_AU0_neutral to dataV22_AU7',  
         # 'dataV22_AU7 to dataV22_AU0_neutral', 
-        # 'dataV22_AU12L to dataV22_AU1'    
-        'dataV22_AU0_neutral to dataV22_AU12'
+        # 'dataV22_AU12L to dataV22_AU1'
+        # 'dataV22_AU0_neutral to dataV22_phoneme_XW',
+        # 'dataV22_AU0_neutral to dataV22_phoneme_M',
+        'dataV22_AU0_neutral to dataV22_phoneme_AX',
+        'dataV22_AU0_neutral to dataV22_phoneme_S',   
     ]
 
 
@@ -518,13 +521,14 @@ def main():
 
     MAYAPY_EXE_PATH = "C:/Program Files/Autodesk/Maya2023/bin/mayapy.exe"
     SOURCE_REST_MODEL_MB_FILE = "C:/keyLabLocal_D/c99-maya-ziva-workshop/experiment_files/g10-10 rest pose 1200 landmarks v9.mb"
-    RESULTS_BASE_PATH = str(results_path) #"C:/keyLabLocal_D/a3-stochastic-V1-backup-and-results/results/DSAC_V2_m1_vertexMove_Va003"
+    # RESULTS_BASE_PATH = ("C:/Users//Desktop/eugene-lab-fall26/a3-stochastic-V1/results/DSAC_V2_m1_vertexMove_Va003")
+    RESULTS_BASE_PATH = r"C:/Users/zpa18/Desktop/daiwik/eugene-lab-fall26-main/eugene-lab-fall26-main/a3-stochastic-V1/results/DSAC_V2_m1_vertexMove_Va003"
     
     EXPECTED_STEPS_OVER_30K = False
     TARGET_TISSUE_OBJECT_NAME = "oor"
 
     # --- New Scheduling and Timeout Config ---
-    TASK_TIMEOUT_SECONDS = 1200  # 20 minutes
+    TASK_TIMEOUT_SECONDS = 3600  # 20 minutes
     
     # Scheduling configuration is now controlled globally at the top of this file
     if TEST_SCHEDULING:

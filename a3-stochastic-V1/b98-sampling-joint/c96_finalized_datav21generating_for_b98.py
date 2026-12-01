@@ -11,7 +11,9 @@ def c96_finalized_datav21generating(keyframe_num):
     
     save_folder = str(backup_path / "b31 dataV22 backup hub")
     # mayaFilePath = r"C:\keyLabLocal_D\c99-maya-ziva-workshop\e5-start-from-0-adhocV2.mb"
-    write_to = "\dataV22_AU7.py"
+    # write_to = "\dataV22_AU7.py"
+    # write_to = "/dataV22_phoneme_XW.py"
+    write_to = "/dataV22_phoneme_M.py"
 
     with open(save_folder + write_to, 'w') as f:
         f.write("''' \n" + "  \n  \n   \n" + "'''" + "\n"*3 +
@@ -38,7 +40,9 @@ def c96_finalized_datav21generating(keyframe_num):
         app = QApplication(sys.argv)
 
         # Verify the file path
-        maya_file_to_open = r"\\bbysvm-nfs1.its.sfu.ca\GrUViLab\Data\richardPeng\keyLabCloud\c99-maya-ziva-workshop\experiment_files\g45 AU7 done.mb"
+        # maya_file_to_open = r"\\bbysvm-nfs1.its.sfu.ca\GrUViLab\Data\richardPeng\keyLabCloud\c99-maya-ziva-workshop\experiment_files\g45 AU7 done.mb"
+        # maya_file_to_open = r"C:/Users/zpa18/Desktop/daiwik/poses/XW final.mb"
+        maya_file_to_open = r"C:/Users/zpa18/Desktop/daiwik/poses/M final.mb"
         if not os.path.exists(maya_file_to_open):
             raise RuntimeError(f"File not found: {maya_file_to_open}")
 

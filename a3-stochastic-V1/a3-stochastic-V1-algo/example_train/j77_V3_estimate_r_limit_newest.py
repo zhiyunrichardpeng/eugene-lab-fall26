@@ -27,13 +27,13 @@ def calculate_rotation_parameters():
 
 
     # --- Task Setup (Kept as is) ---
-    # this_task = 'dataV22_AU0_neutral to dataV22_AU12'
-    this_task = 'dataV22_AU0_neutral to dataV22_AU12'
+    # this_task = 'dataV22_AU0_neutral to dataV22_phoneme_S'
+    this_task = 'dataV22_AU0_neutral to dataV22_phoneme_S'
     # from_pose = "dataV22_AU0_neutral"
-    # to_pose = "dataV22_AU12"    
+    # to_pose = "dataV22_phoneme_S"    
 
     from_pose = "dataV22_AU0_neutral"
-    to_pose = "dataV22_AU12"    
+    to_pose = "dataV22_phoneme_S"    
 
     # Copy file from source to destination
     copy_from = str(backup_path / "b31 dataV22 backup hub" / f"{to_pose}.py")
@@ -76,10 +76,18 @@ def calculate_rotation_parameters():
     importlib.reload(dataV22_phoneme_Y)
     import dataV22_phoneme_UW
     importlib.reload(dataV22_phoneme_UW)
+    import dataV22_phoneme_AX
+    importlib.reload(dataV22_phoneme_AX)
+    import dataV22_phoneme_S
+    importlib.reload(dataV22_phoneme_S)
     import dataV22_AU0_neutral
     importlib.reload(dataV22_AU0_neutral)
     import dataV22_phoneme_EH
-    importlib.reload(dataV22_phoneme_EH)    
+    importlib.reload(dataV22_phoneme_EH)   
+    import dataV22_phoneme_XW
+    importlib.reload(dataV22_phoneme_XW)
+    import dataV22_phoneme_M
+    importlib.reload(dataV22_phoneme_M) 
     import dataV22_AU12
     importlib.reload(dataV22_AU12)
     import dataV22_AU22
